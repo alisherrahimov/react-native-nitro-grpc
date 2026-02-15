@@ -13,8 +13,8 @@
     "androidCxxLibName": "NitroGrpc"
   },
   "autolinking": {
-    "NitroGrpc": {
-      "cpp": "HybridNitroGrpc"
+    "GrpcClient": {
+      "cpp": "HybridGrpcClient"
     }
   },
   "ignorePaths": [

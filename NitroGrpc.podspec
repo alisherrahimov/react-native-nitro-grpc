@@ -22,10 +22,20 @@ Pod::Spec.new do |s|
     "cpp/**/*.{hpp,cpp}",
   ]
 
+  # gRPC C++ dependencies
+  s.dependency 'gRPC-C++', '~> 1.76'
+
+  # Nitrogen autolinking
   load 'nitrogen/generated/ios/NitroGrpc+autolinking.rb'
   add_nitrogen_files(s)
 
   s.dependency 'React-jsi'
   s.dependency 'React-callinvoker'
   install_modules_dependencies(s)
+
+  # Ensure C++20 for gRPC compatibility
+  s.pod_target_xcconfig = {
+    'CLANG_CXX_LANGUAGE_STANDARD' => 'c++20',
+    'HEADER_SEARCH_PATHS' => '"$(PODS_ROOT)/gRPC-C++/include" "$(PODS_ROOT)/gRPC-Core/include"',
+  }
 end
