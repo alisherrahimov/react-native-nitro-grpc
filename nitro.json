@@ -1,0 +1,23 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": [
+    "nitrogrpc"
+  ],
+  "ios": {
+    "iosModuleName": "NitroGrpc"
+  },
+  "android": {
+    "androidNamespace": [
+      "nitrogrpc"
+    ],
+    "androidCxxLibName": "NitroGrpc"
+  },
+  "autolinking": {
+    "NitroGrpc": {
+      "cpp": "HybridNitroGrpc"
+    }
+  },
+  "ignorePaths": [
+    "**/node_modules"
+  ]
+}
